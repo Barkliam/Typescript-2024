@@ -13,5 +13,5 @@ test('Day 9 Part 1 Test Input 1', () => {
 });
 
 test('Day 9 Part 2 Test Input 1', () => {
-    dayTest.testPart(2, '9', 1);
+    dayTest.testPart(2, 2858, 1);
 });

@@ -1,8 +1,11 @@
 import {PuzzleSolver} from "./PuzzleSolver";
 
+
 export default class Day09Solver extends PuzzleSolver {
     private freeSpaces!: Array<number>;
     private fileArray!: Array<number>;
+    private parsedInput!: { files: Array<number>, holes: Array<number> };
+
 
     solvePart1(): number {
         while (this.freeSpaces.length) {
@@ -25,6 +28,11 @@ export default class Day09Solver extends PuzzleSolver {
     }
 
     solvePart2(): string | number {
+
+        const {files, holes} = this.parsedInput
+
+
+        console.log(files, holes)
         return "Default solution to part 2";
     }
 
@@ -34,6 +42,9 @@ export default class Day09Solver extends PuzzleSolver {
         let freeSpaces: Array<number> = [];
         let fileId = 0;
 
+        let files: Array<number> = [];
+        let holes: Array<number> = [];
+
         input
             .split("")
             .map(Number)
@@ -41,15 +52,18 @@ export default class Day09Solver extends PuzzleSolver {
                 if (file) {
                     fileArray.push(...Array(digit).fill(fileId));
                     fileId++;
+                    files.push(digit);
                 } else {
                     freeSpaces.push(...this.getRange(fileArray.length, digit));
                     fileArray.push(...Array(digit).fill(NaN));
+                    holes.push(digit)
                 }
 
                 file = !file;
             });
         this.freeSpaces = freeSpaces;
         this.fileArray = fileArray;
+        this.parsedInput = {files, holes}
     }
 
     private getRange(start: number, length: number): number[] {
